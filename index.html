@@ -180,9 +180,20 @@ h1{margin:0;font-size:23px;line-height:1.2;letter-spacing:-0.03em;font-weight:70
 /* ── 허브 확장: 상단 메뉴와 새 섹션 ── */
 .sec{display:flex;flex-direction:column;gap:12px;min-width:0}
 .sec[hidden],.seg[hidden],.btn[hidden],.syn-list[hidden],.chips[hidden],.rowline[hidden]{display:none}
-.hubnav{display:flex;gap:4px;overflow-x:auto;background:var(--card);border-radius:999px;padding:4px;min-width:0;scrollbar-width:none}
-.hubnav::-webkit-scrollbar{display:none}
-.hnav{flex:1 0 auto;min-height:44px;padding:0 11px;border-radius:999px;font-size:14px;font-weight:600;color:var(--quiet);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out}
+.hubnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:var(--card);border-radius:18px;padding:6px;min-width:0}
+.hnav{min-height:60px;padding:6px 2px 5px;border-radius:12px;font-size:11.5px;font-weight:600;color:var(--quiet);white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out}
+.hnav .ic{width:28px;height:28px;flex:none;border-radius:9px;background:#fff url(img/tabs.webp) no-repeat;background-size:500% 200%;box-shadow:0 0 0 1px rgb(0 0 0 / .08) inset,0 1px 2px rgb(0 0 0 / .12)}
+.hnav .ic.a0{background-position:0% 0%}
+.hnav .ic.a1{background-position:25% 0%}
+.hnav .ic.a2{background-position:50% 0%}
+.hnav .ic.a3{background-position:75% 0%}
+.hnav .ic.a4{background-position:100% 0%}
+.hnav .ic.a5{background-position:0% 100%}
+.hnav .ic.a6{background-position:25% 100%}
+.hnav .ic.a7{background-position:50% 100%}
+.hnav .ic.a8{background-position:75% 100%}
+.hnav .ic.a9{background-position:100% 100%}
+.hnav .lb{display:block;font-size:11.5px;line-height:1.15;letter-spacing:-0.01em}
 .hnav[aria-selected="true"]{background:var(--key);color:var(--on-key)}
 .hnav:active{transform:scale(.97)}
 .sec-title{font-size:16px;font-weight:700;letter-spacing:-0.02em;line-height:1.3;text-wrap:balance}
@@ -309,7 +320,9 @@ h1{margin:0;font-size:23px;line-height:1.2;letter-spacing:-0.03em;font-weight:70
 .pt-counts{display:flex;flex-wrap:wrap;gap:4px 6px}
 .mini-tag{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--fill);color:var(--quiet)}
 @media (max-width:380px){
-  .hnav{padding:0 9px;font-size:13.5px}
+  .hnav{padding:5px 1px 4px}
+  .hnav .lb{font-size:11px}
+  .hnav .ic{width:26px;height:26px}
   .slot{font-size:11px}
   .gc-table{font-size:12px}
 }
@@ -345,6 +358,28 @@ h1{margin:0;font-size:23px;line-height:1.2;letter-spacing:-0.03em;font-weight:70
 .note{background:var(--fill);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;color:var(--quiet);min-width:0}
 .note b{color:var(--text);font-weight:700}
 .empty{padding:18px 0;text-align:center;color:var(--quiet);font-size:13px}
+/* ── 검색 상세보기 ── */
+.lk-bar{display:flex;gap:6px;align-items:center;min-width:0}
+.lk-bar .input{flex:1 1 auto;min-width:0}
+.lk-x{flex:none;width:44px;height:44px;border-radius:12px;background:var(--fill);font-size:15px;font-weight:700;color:var(--quiet);display:inline-flex;align-items:center;justify-content:center}
+.lk-x[hidden]{display:none}
+.lk-x:active{transform:scale(.94)}
+.lk-chips{margin-top:10px}
+.lk-go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;padding:8px 14px;border-radius:14px;background:var(--key);color:var(--on-key);font-size:14px;font-weight:700;text-decoration:none;text-align:center;line-height:1.35}
+.lk-go[hidden]{display:none}
+.lk-go:active{transform:scale(.98)}
+.lk-back{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;margin:0 0 4px -2px;border-radius:999px;font-size:13px;font-weight:700;color:var(--text);background:var(--fill)}
+.lk-back:active{transform:scale(.96)}
+.lk-load{display:flex;align-items:center;justify-content:center;gap:8px;padding:24px 0;color:var(--quiet);font-size:13.5px}
+.lk-spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--quiet);border-top-color:transparent;animation:lkspin .8s linear infinite;flex:none}
+@keyframes lkspin{to{transform:rotate(360deg)}}
+.lk-errbox{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 0 6px;text-align:center}
+.lk-errmsg{font-size:13.5px;color:var(--text);font-weight:600;line-height:1.5}
+.lk-errsub{font-size:12px;color:var(--quiet);line-height:1.45}
+.lk-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#sec-lookup.lk-open .lk-search{display:none}
+#sec-lookup.lk-open #lk-results{display:none}
+#sec-lookup.lk-open .foot{display:none}
 .chip.sm{min-height:44px;padding:0 11px;font-size:12.5px}
 .more{width:100%;margin-top:4px}
 .ring-wrap{position:relative;width:min(288px,72vw);aspect-ratio:1;margin:8px auto 4px}
@@ -394,16 +429,16 @@ details.det > summary:active{transform:scale(.985)}
       <a href="https://xn--o79ax8g90af5ab7w2nr.kr/" target="_blank" rel="noopener noreferrer" style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--fill);color:var(--text);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;border:1px solid var(--line,rgba(128,128,128,.2))">🎮 동농미니게임</a>
     </div>
     <nav class="hubnav" role="tablist" aria-label="크럼블 메뉴">
-      <button type="button" role="tab" class="hnav" data-sec="cut" aria-selected="true" aria-controls="sec-cut">투력컷</button>
-      <button type="button" role="tab" class="hnav" data-sec="dps" aria-selected="false" aria-controls="sec-dps">DPS</button>
-      <button type="button" role="tab" class="hnav" data-sec="meta" aria-selected="false" aria-controls="sec-meta">아레나</button>
-      <button type="button" role="tab" class="hnav" data-sec="gc" aria-selected="false" aria-controls="sec-gc">토벌전</button>
-      <button type="button" role="tab" class="hnav" data-sec="rank" aria-selected="false" aria-controls="sec-rank">랭킹</button>
-      <button type="button" role="tab" class="hnav" data-sec="patch" aria-selected="false" aria-controls="sec-patch">패치</button>
-      <button type="button" role="tab" class="hnav" data-sec="tools" aria-selected="false" aria-controls="sec-tools">도구</button>
-      <button type="button" role="tab" class="hnav" data-sec="codex" aria-selected="false" aria-controls="sec-codex">도감</button>
-      <button type="button" role="tab" class="hnav" data-sec="content" aria-selected="false" aria-controls="sec-content">콘텐츠</button>
-      <button type="button" role="tab" class="hnav" data-sec="lookup" aria-selected="false" aria-controls="sec-lookup">검색</button>
+      <button type="button" role="tab" class="hnav" data-sec="cut" aria-selected="true" aria-controls="sec-cut"><span class="ic a0" aria-hidden="true"></span><span class="lb">투력컷</span></button>
+      <button type="button" role="tab" class="hnav" data-sec="dps" aria-selected="false" aria-controls="sec-dps"><span class="ic a1" aria-hidden="true"></span><span class="lb">DPS</span></button>
+      <button type="button" role="tab" class="hnav" data-sec="meta" aria-selected="false" aria-controls="sec-meta"><span class="ic a2" aria-hidden="true"></span><span class="lb">아레나</span></button>
+      <button type="button" role="tab" class="hnav" data-sec="gc" aria-selected="false" aria-controls="sec-gc"><span class="ic a3" aria-hidden="true"></span><span class="lb">토벌전</span></button>
+      <button type="button" role="tab" class="hnav" data-sec="rank" aria-selected="false" aria-controls="sec-rank"><span class="ic a4" aria-hidden="true"></span><span class="lb">랭킹</span></button>
+      <button type="button" role="tab" class="hnav" data-sec="patch" aria-selected="false" aria-controls="sec-patch"><span class="ic a5" aria-hidden="true"></span><span class="lb">패치</span></button>
+      <button type="button" role="tab" class="hnav" data-sec="tools" aria-selected="false" aria-controls="sec-tools"><span class="ic a6" aria-hidden="true"></span><span class="lb">도구</span></button>
+      <button type="button" role="tab" class="hnav" data-sec="codex" aria-selected="false" aria-controls="sec-codex"><span class="ic a7" aria-hidden="true"></span><span class="lb">도감</span></button>
+      <button type="button" role="tab" class="hnav" data-sec="content" aria-selected="false" aria-controls="sec-content"><span class="ic a8" aria-hidden="true"></span><span class="lb">콘텐츠</span></button>
+      <button type="button" role="tab" class="hnav" data-sec="lookup" aria-selected="false" aria-controls="sec-lookup"><span class="ic a9" aria-hidden="true"></span><span class="lb">검색</span></button>
     </nav>
   </header>
 
@@ -665,15 +700,20 @@ details.det > summary:active{transform:scale(.985)}
   </div>
 
   <div class="sec" id="sec-lookup" hidden>
-    <section class="card" aria-label="플레이어·길드 검색">
+    <section class="card lk-search" aria-label="플레이어·길드 검색">
       <div class="field">
         <span class="label">플레이어 · 길드 검색</span>
-        <input id="lk-q" class="input" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="이름을 입력하세요 (예: 달콤)">
+        <div class="lk-bar">
+          <input id="lk-q" class="input" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="이름을 입력하세요 (예: 달콤)" aria-label="플레이어 또는 길드 이름">
+          <button type="button" id="lk-x" class="lk-x" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
         <span class="hint" id="lk-hint">2글자부터 찾습니다. crumb.gg 공개 조회에 기록된 이름만 나옵니다.</span>
       </div>
+      <div class="chips lk-chips" id="lk-kind" role="group" aria-label="검색 결과 종류"></div>
+      <a id="lk-go" class="lk-go" href="https://crumb.gg/ko/lookup" target="_blank" rel="noopener noreferrer" hidden>crumb.gg에서 바로 검색하기 ↗</a>
     </section>
-    <div id="lk-results" class="stack"></div>
     <div id="lk-detail"></div>
+    <div id="lk-results" class="stack"></div>
     <p class="foot">출처: crumb.gg 공개 조회(api.crumb.gg/api/lookup) · 백엔드를 거쳐 실시간 조회합니다</p>
   </div>
 </div>
@@ -3604,86 +3644,171 @@ function bindNews(){
 }
 
 /* ───────────────────────── 플레이어 · 길드 검색 ───────────────────────── */
-var lkState = { bound: false, kind: 'all', res: null, q: '', timer: 0, dseq: 0, detail: null, loading: false, err: '', hint: '' };
+var lkState = { bound: false, kind: 'all', res: null, q: '', timer: 0, seq: 0, dseq: 0, detail: null, loading: false, err: '', cur: null, stack: [] };
+var LK_HINT_DEFAULT = '2글자부터 찾습니다. crumb.gg 공개 조회에 기록된 이름만 나옵니다.';
+var LK_OFFLINE_HINT = '외부 브라우저에서는 crumb.gg 공식 조회 페이지로 검색합니다. 이름을 입력하고 아래 버튼을 누르세요.';
+
+function lkIsOffline(){ return (typeof API_OFFLINE !== 'undefined') && !!API_OFFLINE; }
+function lkFetch(path){
+  return apiFetch(path);
+}
+function lkKindName(type){ return type === 'p' ? '플레이어' : '길드'; }
+function lkExtUrl(q){
+  var t = (q || '').trim();
+  return 'https://crumb.gg/ko/lookup' + (t ? '#q=' + encodeURIComponent(t.slice(0, 40)) : '');
+}
+function lkUpdateExt(){
+  var a = $('lk-go'); if (!a) return;
+  var v = $('lk-q') ? $('lk-q').value : '';
+  a.setAttribute('href', lkExtUrl(v));
+  var t = v.trim();
+  a.textContent = t ? ('crumb.gg에서 「' + t.slice(0, 20) + '」 바로 검색하기 ↗') : 'crumb.gg에서 바로 검색하기 ↗';
+}
+function lkSetOpen(open){
+  var sec = $('sec-lookup'); if (!sec) return;
+  if (open) sec.classList.add('lk-open'); else sec.classList.remove('lk-open');
+  var res = $('lk-results'); if (res) res.hidden = !!open;
+}
+function lkScrollDetail(){
+  var box = $('lk-detail'); if (!box || !box.firstChild) return;
+  try { box.scrollIntoView({ block: 'start' }); } catch(e){ try { window.scrollTo(0, 0); } catch(e2){} }
+}
+function lkCloseDetail(){
+  lkState.dseq++;
+  lkState.detail = null; lkState.loading = false; lkState.err = ''; lkState.cur = null; lkState.stack = [];
+  lkSetOpen(false);
+  var box = $('lk-detail'); if (box) box.innerHTML = '';
+  if (lkState.res) renderLkResults();
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+function lkBack(){
+  if (lkState.stack.length){
+    var prev = lkState.stack.pop();
+    lkLoad(prev.type, prev.ref);
+    return;
+  }
+  lkCloseDetail();
+}
+function lkOpen(type, ref){
+  if (!ref) return;
+  if (lkState.detail && lkState.cur && !(lkState.cur.type === type && lkState.cur.ref === ref)){
+    lkState.stack.push({ type: lkState.cur.type, ref: lkState.cur.ref });
+  }
+  lkLoad(type, ref);
+}
+function lkLoad(type, ref){
+  var seq = ++lkState.dseq;
+  lkState.cur = { type: type, ref: ref };
+  lkState.loading = true; lkState.err = ''; lkState.detail = null;
+  lkSetOpen(true);
+  renderLkDetail();
+  lkScrollDetail();
+  var path = (type === 'p' ? 'api/player?ref=' : 'api/guild?ref=') + encodeURIComponent(ref);
+  lkFetch(path)
+    .then(function(d){
+      if (seq !== lkState.dseq) return;
+      if (!d || !d.ok) throw new Error((d && d.error) || (lkKindName(type) + ' 정보를 불러오지 못했습니다.'));
+      lkState.loading = false; lkState.detail = { type: type, d: d };
+      renderLkDetail();
+      lkScrollDetail();
+    })
+    .catch(function(e){
+      if (seq !== lkState.dseq) return;
+      lkState.loading = false;
+      lkState.err = (lkIsOffline() || (e && e.offline)) ? LK_OFFLINE_HINT : ((e && e.message) || '불러오지 못했습니다.');
+      renderLkDetail();
+      lkScrollDetail();
+    });
+}
 
 function renderLookup(){
   if (!lkState.bound){
     lkState.bound = true;
     var qEl = $('lk-q');
-    qEl.addEventListener('input', function(){
-      var v = qEl.value;
+    var xEl = $('lk-x');
+    var kindEl = $('lk-kind');
+    var runQuery = function(){
+      var v = qEl ? qEl.value : '';
+      if (xEl) xEl.hidden = !v;
       clearTimeout(lkState.timer);
-      if (API_OFFLINE){
-        lkState.res = null; $('lk-results').innerHTML = '';
-        $('lk-hint').textContent = LK_OFFLINE_MSG;
-        return;
-      }
+      if (lkIsOffline()){ lkUpdateExt(); return; }
+      if (lkState.cur || lkState.detail || lkState.loading || lkState.err) lkCloseDetail();
       if (v.trim().length < 2){
-        lkState.res = null; $('lk-results').innerHTML = '';
-        $('lk-hint').textContent = '2글자부터 찾습니다. crumb.gg 공개 조회에 기록된 이름만 나옵니다.';
+        lkState.seq++;
+        lkState.res = null;
+        var rEl = $('lk-results'); if (rEl) rEl.innerHTML = '';
+        var hEl = $('lk-hint'); if (hEl) hEl.textContent = LK_HINT_DEFAULT;
         return;
       }
-      $('lk-hint').textContent = '검색 중…';
+      var hEl2 = $('lk-hint'); if (hEl2) hEl2.textContent = '검색 중…';
       lkState.timer = setTimeout(function(){ lkSearch(v); }, 300);
-    });
-    if (API_OFFLINE){
-      $('lk-hint').textContent = LK_OFFLINE_MSG;
-      var lkFoot = document.querySelector('#sec-lookup .foot');
-      if (lkFoot) lkFoot.textContent = '출처: crumb.gg 공개 조회 · ' + LK_OFFLINE_MSG;
+    };
+    if (qEl){
+      qEl.addEventListener('input', runQuery);
+      qEl.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); qEl.blur(); } });
     }
-    $('lk-kind').addEventListener('click', function(e){
+    if (xEl) xEl.addEventListener('click', function(){ if (qEl){ qEl.value = ''; runQuery(); qEl.focus(); } });
+    if (kindEl) kindEl.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('.chip') : null; if (!b) return;
       lkState.kind = b.getAttribute('data-k'); renderLkChips(); renderLkResults();
     });
-    $('lk-results').addEventListener('click', function(e){
-      var r = e.target.closest ? e.target.closest('[data-lref]') : null; if (!r) return;
+    var sec = $('sec-lookup');
+    if (sec) sec.addEventListener('click', function(e){
+      var t = e.target; if (!t || !t.closest) return;
+      if (t.closest('[data-lback]')){ lkBack(); return; }
+      if (t.closest('[data-lretry]')){ if (lkState.cur) lkLoad(lkState.cur.type, lkState.cur.ref); return; }
+      var r = t.closest('[data-lref]'); if (!r) return;
       var type = r.getAttribute('data-ltype'), ref = r.getAttribute('data-lref');
-      if (type === 'p') lkLoadPlayer(ref); else lkLoadGuild(ref);
-      window.scrollTo(0, 0);
-    });
-    $('lk-detail').addEventListener('click', function(e){
-      var r = e.target.closest ? e.target.closest('[data-lref]') : null; if (!r) return;
-      var type = r.getAttribute('data-ltype'), ref = r.getAttribute('data-lref');
-      if (type === 'p') lkLoadPlayer(ref); else lkLoadGuild(ref);
-      window.scrollTo(0, 0);
+      if (!ref) return;
+      lkOpen(type === 'p' ? 'p' : 'g', ref);
     });
   }
   renderLkChips();
+  lkUpdateExt();
+  var goEl = $('lk-go');
+  var hintNow = $('lk-hint');
+  if (lkIsOffline()){
+    if (goEl) goEl.hidden = false;
+    if (hintNow) hintNow.textContent = LK_OFFLINE_HINT;
+    var lkFoot = document.querySelector('#sec-lookup .foot');
+    if (lkFoot) lkFoot.textContent = '출처: crumb.gg 공개 조회 · ' + LK_OFFLINE_HINT;
+  }
   if (lkState.res) renderLkResults();
   if (lkState.detail || lkState.loading || lkState.err) renderLkDetail();
 }
 function renderLkChips(){
   var el = $('lk-kind'); if (!el) return;
   el.innerHTML = chipListHTML([['all','전체'],['p','플레이어'],['g','길드']], lkState.kind, 'sm');
+  el.hidden = lkIsOffline();
 }
 function lkSearch(qStr){
   var q = qStr.trim();
-  if (API_OFFLINE){
+  if (lkIsOffline()){
     lkState.res = null;
-    $('lk-hint').textContent = LK_OFFLINE_MSG;
-    $('lk-results').innerHTML = '<section class="card"><div class="empty">' + LK_OFFLINE_MSG + '</div></section>';
+    var h0 = $('lk-hint'); if (h0) h0.textContent = LK_OFFLINE_HINT;
     return;
   }
-  var seq = ++lkState.seq || (lkState.seq = 1);
+  var seq = ++lkState.seq;
   lkState.q = q;
-  apiFetch('api/search?q=' + encodeURIComponent(q))
+  lkFetch('api/search?q=' + encodeURIComponent(q))
     .then(function(d){
       if (seq !== lkState.seq) return;
       if (!d || !d.ok) throw new Error((d && d.error) || '검색에 실패했습니다.');
       lkState.res = d;
-      lkState.hint = '플레이어 ' + d.players.length + '명 · 길드 ' + d.guilds.length + '곳';
-      $('lk-hint').textContent = lkState.hint;
+      lkState.hint = '플레이어 ' + (d.players || []).length + '명 · 길드 ' + (d.guilds || []).length + '곳';
+      var hEl = $('lk-hint'); if (hEl) hEl.textContent = lkState.hint;
       renderLkResults();
     })
     .catch(function(e){
       if (seq !== lkState.seq) return;
       lkState.res = null;
-      if (API_OFFLINE || (e && e.offline)){
-        $('lk-hint').textContent = LK_OFFLINE_MSG;
-        $('lk-results').innerHTML = '<section class="card"><div class="empty">' + LK_OFFLINE_MSG + '</div></section>';
+      var hEl2 = $('lk-hint');
+      if (lkIsOffline() || (e && e.offline)){
+        if (hEl2) hEl2.textContent = LK_OFFLINE_HINT;
+        var r0 = $('lk-results'); if (r0) r0.innerHTML = '';
         return;
       }
-      $('lk-hint').textContent = '검색할 수 없습니다: ' + (e && e.message ? e.message : e);
+      if (hEl2) hEl2.textContent = '검색할 수 없습니다: ' + (e && e.message ? e.message : e);
       $('lk-results').innerHTML = '<section class="card"><div class="empty">검색 백엔드에 연결하지 못했습니다. 보기 전용 링크에서는 검색이 동작하지 않습니다.</div></section>';
     });
 }
@@ -3697,7 +3822,7 @@ function renderLkResults(){
       h += '<button type="button" class="trow tap" data-ltype="p" data-lref="' + esc(p.r) + '">' +
         '<span><span class="nm">' + esc(p.n || '이름 없음') + (p.m ? ' <span class="mini-tag">길드장</span>' : '') + '</span>' +
         '<span class="sub">Lv.' + (p.lv != null ? p.lv : '-') + (p.sv != null ? ' · S' + p.sv : '') + (p.g ? ' · ' + esc(p.g) : '') + '</span></span>' +
-        '<span class="val">플레이어</span></button>';
+        '<span class="val">상세 보기 ›</span></button>';
     });
     h += '</section>';
   }
@@ -3711,46 +3836,12 @@ function renderLkResults(){
       if (g.rk != null) sub.push('토벌전 #' + g.rk);
       h += '<button type="button" class="trow tap" data-ltype="g" data-lref="' + esc(g.r) + '">' +
         '<span><span class="nm">' + esc(g.n || '이름 없는 길드') + '</span><span class="sub">' + esc(sub.join(' · ') || '정보 없음') + '</span></span>' +
-        '<span class="val">길드</span></button>';
+        '<span class="val">상세 보기 ›</span></button>';
     });
     h += '</section>';
   }
   if (!h) h = '<section class="card"><div class="empty">「' + esc(d.q || lkState.q) + '」 검색 결과가 없습니다.</div></section>';
   $('lk-results').innerHTML = h;
-}
-function lkLoadPlayer(ref){
-  var seq = ++lkState.dseq;
-  lkState.loading = true; lkState.err = ''; lkState.detail = null;
-  renderLkDetail();
-  apiFetch('api/player?ref=' + encodeURIComponent(ref))
-    .then(function(d){
-      if (seq !== lkState.dseq) return;
-      if (!d || !d.ok) throw new Error((d && d.error) || '플레이어 정보를 불러오지 못했습니다.');
-      lkState.loading = false; lkState.detail = { type: 'p', d: d };
-      renderLkDetail();
-    })
-    .catch(function(e){
-      if (seq !== lkState.dseq) return;
-      lkState.loading = false; lkState.err = (API_OFFLINE || (e && e.offline)) ? LK_OFFLINE_MSG : ((e && e.message) || '불러오지 못했습니다.');
-      renderLkDetail();
-    });
-}
-function lkLoadGuild(ref){
-  var seq = ++lkState.dseq;
-  lkState.loading = true; lkState.err = ''; lkState.detail = null;
-  renderLkDetail();
-  apiFetch('api/guild?ref=' + encodeURIComponent(ref))
-    .then(function(d){
-      if (seq !== lkState.dseq) return;
-      if (!d || !d.ok) throw new Error((d && d.error) || '길드 정보를 불러오지 못했습니다.');
-      lkState.loading = false; lkState.detail = { type: 'g', d: d };
-      renderLkDetail();
-    })
-    .catch(function(e){
-      if (seq !== lkState.dseq) return;
-      lkState.loading = false; lkState.err = (API_OFFLINE || (e && e.offline)) ? LK_OFFLINE_MSG : ((e && e.message) || '불러오지 못했습니다.');
-      renderLkDetail();
-    });
 }
 function lkSpark(vals, w, h){
   if (!vals || vals.length < 2) return '';
@@ -3774,17 +3865,35 @@ function lkPetName(id){
   if (PT_BY_ID[id]) return PT_BY_ID[id][0];
   return '알 수 없음';
 }
+function lkDetailHead(){
+  var hasStack = lkState.stack && lkState.stack.length;
+  return '<button type="button" class="lk-back" data-lback="1">' + (hasStack ? '← 이전으로' : '← 검색 결과로') + '</button>';
+}
 function renderLkDetail(){
   var box = $('lk-detail'); if (!box) return;
-  if (lkState.loading){ box.innerHTML = '<section class="card"><div class="empty">불러오는 중…</div></section>'; return; }
-  if (lkState.err){ box.innerHTML = '<section class="card"><div class="empty">' + esc(lkState.err) + '</div></section>'; return; }
+  var cur = lkState.cur || {};
+  var nm = cur.type === 'g' ? '길드' : '플레이어';
+  if (lkState.loading){
+    box.innerHTML = '<section class="card" aria-label="' + nm + ' 정보 불러오는 중" aria-busy="true">' + lkDetailHead() +
+      '<div class="lk-load"><span class="lk-spin" aria-hidden="true"></span><span>' + nm + ' 정보를 불러오는 중…</span></div></section>';
+    return;
+  }
+  if (lkState.err){
+    box.innerHTML = '<section class="card" aria-label="' + nm + ' 정보 오류">' + lkDetailHead() +
+      '<div class="lk-errbox"><div class="lk-errmsg">' + esc(lkState.err) + '</div>' +
+      '<div class="lk-errsub">' + nm + ' 정보를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.</div>' +
+      '<div class="lk-actions"><button type="button" class="btn primary" data-lretry="1">다시 시도</button></div></div></section>';
+    return;
+  }
   var D = lkState.detail; if (!D) return;
   if (D.type === 'p'){
     var p = D.d;
-    var guild = p.guild ? ('<button type="button" class="link" data-ltype="g" data-lref="' + esc(p.guild.ref) + '" style="background:none;padding:0;font:inherit;text-decoration:underline;cursor:pointer">' + esc(p.guild.name) + '</button>' + (p.guild.master ? ' (길드장)' : '')) : '-';
-    var h = '<section class="card" aria-label="플레이어 정보">' +
+    var gname = p.guild && p.guild.name ? (p.guild.ref
+      ? '<button type="button" class="link" data-ltype="g" data-lref="' + esc(p.guild.ref) + '" style="background:none;padding:0;font:inherit;text-decoration:underline;cursor:pointer">' + esc(p.guild.name) + '</button>'
+      : esc(p.guild.name)) + (p.guild.master ? ' (길드장)' : '') : '-';
+    var h = '<section class="card" aria-label="플레이어 정보">' + lkDetailHead() +
       '<div class="rowline"><div class="sec-title">' + esc(p.name || '이름 없음') + '</div><span class="pill muted tiny">Lv.' + (p.level != null ? p.level : '-') + (p.server != null ? ' · S' + p.server : '') + '</span></div>' +
-      '<div class="sec-sub" style="margin-top:2px">길드 ' + guild + (p.live ? ' · 실시간 전투력' : ' · 저장된 정보') + '</div>' +
+      '<div class="sec-sub" style="margin-top:2px">길드 ' + gname + (p.live ? ' · 실시간 전투력' : ' · 저장된 정보') + '</div>' +
       '<div class="big-num" style="margin-top:10px">' + (p.cp != null ? fmtBig(p.cp, 4) : '-') + '<small>총 전투력</small></div>' +
       '<div class="stat-grid" style="margin-top:12px">' +
         '<div class="stat-box"><div class="k">아레나 순위</div><div class="v">' + (p.rumble && p.rumble.rank != null ? '#' + comma(p.rumble.rank) : '-') + '</div><div class="s">' + (p.rumble && p.rumble.season != null ? '시즌 ' + p.rumble.season : '') + '</div></div>' +
@@ -3815,7 +3924,7 @@ function renderLkDetail(){
     box.innerHTML = h;
   } else {
     var g = D.d;
-    var h2 = '<section class="card" aria-label="길드 정보">' +
+    var h2 = '<section class="card" aria-label="길드 정보">' + lkDetailHead() +
       '<div class="rowline"><div class="sec-title">' + esc(g.name || '이름 없는 길드') + '</div><span class="pill muted tiny">' + (g.level != null ? '길드 Lv.' + g.level : '레벨 -') + (g.members != null ? ' · ' + g.members + '명' : '') + '</span></div>' +
       '<div class="big-num" style="margin-top:10px">' + (g.power != null ? fmtBig(g.power, 4) : '-') + '<small>길드 전투력</small></div>' +
       (g.desc ? '<div class="note" style="margin-top:8px">' + esc(g.desc) + '</div>' : '') +
@@ -3833,12 +3942,14 @@ function renderLkDetail(){
     }
     var known = g.known || [];
     if (known.length){
-      h2 += '<div class="sec-sub" style="margin-top:12px;font-weight:700;color:var(--text)">길드원 (' + known.length + '명)</div>';
+      h2 += '<div class="sec-sub" style="margin-top:12px;font-weight:700;color:var(--text)">길드원 (' + known.length + '명 · 눌러서 상세 보기)</div>';
       h2 += known.slice().sort(function(a, b){ return (b.level || 0) - (a.level || 0); }).map(function(m){
-        return '<button type="button" class="trow tap" data-ltype="p" data-lref="' + esc(m.ref) + '">' +
-          '<span><span class="nm">' + esc(m.name || '-') + (m.master ? ' <span class="mini-tag">길드장</span>' : '') + '</span>' +
+        var body = '<span><span class="nm">' + esc(m.name || '-') + (m.master ? ' <span class="mini-tag">길드장</span>' : '') + '</span>' +
           '<span class="sub">Lv.' + (m.level != null ? m.level : '-') + (m.server != null ? ' · S' + m.server : '') + (m.rank != null ? ' · 아레나 #' + comma(m.rank) : '') + (m.gc != null ? ' · 토벌전 ' + fmtBig(m.gc, 3) : '') + '</span></span>' +
-          '<span class="val">' + (m.rating != null ? comma(m.rating) : '') + '<small>' + (m.rating != null ? '레이팅' : '') + '</small></span></button>';
+          '<span class="val">' + (m.rating != null ? comma(m.rating) : '상세 ›') + '<small>' + (m.rating != null ? '레이팅' : '') + '</small></span>';
+        return m.ref
+          ? '<button type="button" class="trow tap" data-ltype="p" data-lref="' + esc(m.ref) + '">' + body + '</button>'
+          : '<div class="trow">' + body + '</div>';
       }).join('');
     }
     h2 += '<div class="note" style="margin-top:12px">출처는 crumb.gg 공개 조회입니다. 길드원 목록은 crumb.gg가 보아 온 기록 기준입니다.</div>';
