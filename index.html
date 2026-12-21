@@ -442,6 +442,7 @@ details.det > summary:active{transform:scale(.985)}
 .dl-copy{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line,rgba(128,128,128,.2));background:var(--fill);color:var(--text);font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .12s ease-out}
 .dl-copy:active{transform:scale(.97)}
 .dl-copy-msg{font-size:12px;line-height:1.45;color:var(--quiet);overflow-wrap:anywhere;min-width:0;flex:1 1 160px}
+.dl-url{margin:0;padding:9px 11px;border-radius:10px;background:var(--fill);color:var(--text);font-family:'JetBrains Mono',Pretendard,system-ui,sans-serif;font-size:11.5px;line-height:1.45;word-break:break-all;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 .dl-feats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .dl-feats li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line,rgb(128 128 128 / .16))}
 .dl-feats li:first-child{border-top:0;padding-top:2px}
@@ -795,9 +796,10 @@ details.det > summary:active{transform:scale(.985)}
       </div>
       <p class="dl-hint">피클 앱·카톡 안에서 바로 안 받아지면 우측 상단 메뉴(⋮) → '다른 브라우저로 열기'로 열어 주세요.</p>
       <div class="dl-copy-row">
-        <button type="button" class="dl-copy" data-dl-copy="https://dongmulnongjang.github.io/dl/dongnong-hub-v1.5.apk">🔗 APK 주소 복사</button>
+        <button type="button" class="dl-copy" id="dl-url-btn" aria-expanded="false" aria-controls="dl-url-box" data-dl-url="https://dongmulnongjang.github.io/dl/dongnong-hub-v1.5.apk">🔗 APK 주소 복사</button>
         <span class="dl-copy-msg" id="dl-copy-msg" aria-live="polite"></span>
       </div>
+      <p class="dl-url" id="dl-url-box" hidden>https://dongmulnongjang.github.io/dl/dongnong-hub-v1.5.apk</p>
     </section>
 
     <section class="card stack" aria-label="동농 편해져라 얍 기능 요약">
@@ -1629,38 +1631,30 @@ if (dlTabs.length){
   });
   showDlTab('phone');
 }
-var dlCopyBtn = document.querySelector('[data-dl-copy]');
-if (dlCopyBtn){
+var dlUrlBtn = $('dl-url-btn');
+if (dlUrlBtn){
+  var dlUrlBox = $('dl-url-box');
   var dlCopyMsg = $('dl-copy-msg');
-  var dlCopyDone = function(ok){
-    if (!dlCopyMsg) return;
-    dlCopyMsg.textContent = ok ? '복사됐어요 ✓' : '복사가 안 되면 주소를 길게 눌러 복사하세요: ' + dlCopyBtn.getAttribute('data-dl-copy');
-  };
-  dlCopyBtn.addEventListener('click', function(){
-    var url = dlCopyBtn.getAttribute('data-dl-copy');
-    var fallback = function(){
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = url;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, url.length);
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        dlCopyDone(!!ok);
-      } catch (e) {
-        dlCopyDone(false);
-      }
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(function(){ dlCopyDone(true); }, fallback);
-    } else {
-      fallback();
+  dlUrlBtn.addEventListener('click', function(){
+    if (!dlUrlBox || !dlUrlBox.hidden){
+      if (dlUrlBox) dlUrlBox.hidden = true;
+      dlUrlBtn.setAttribute('aria-expanded', 'false');
+      if (dlCopyMsg) dlCopyMsg.textContent = '';
+      return;
     }
+    dlUrlBox.hidden = false;
+    dlUrlBtn.setAttribute('aria-expanded', 'true');
+    var ok = false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(dlUrlBox);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ok = document.execCommand('copy');
+      sel.removeAllRanges();
+    } catch (e) { ok = false; }
+    if (dlCopyMsg) dlCopyMsg.textContent = ok ? '복사됐어요 ✓' : '위 주소를 길게 눌러 복사하세요';
   });
 }
 
